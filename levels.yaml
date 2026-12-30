@@ -1,0 +1,1479 @@
+# Primos - Jump Jump levels (hand-authored)
+#
+# 43 levels with a smooth difficulty ramp: scroll speed rises from 200 to
+# ~310 px/s, levels get longer, feature gaps tighten and holes widen.
+# Worlds: Meadow (1), Farm (2), Forest (3), Mountain (4), Dehesa (5-9),
+# River (10-14), Cave (15-19), Desert (20-24), Volcano (25-29),
+# Snow (30-34), Castle (35-39), Sky (40-43).
+#
+# Grace rule: in every level the first hazard (hole, enemy or platform)
+# is placed far enough that it reaches the player no earlier than ~4
+# seconds into the level, so no jump is ever required in the first
+# 3 seconds - players get time to look before jumping. Only coins and
+# air coins (optional jumps) appear before that point.
+#
+# The game loads this file at startup; edit it and reload the page.
+# If the file is missing or invalid, the game falls back to a built-in
+# default level so it always stays playable.
+#
+# Units:
+#   at, length, width, height : meters (1 m = 100 px at 720p)
+#   speed                     : px/s at 720p (scroll speed, constant per level)
+#   count                     : number of coins in a group
+#
+# Feature types:
+#   coins      floor coins, collected by running through them
+#              optional: count (default 3)
+#   coins-air  coins in the air, collected by jumping
+#              optional: count (default 3)
+#   platform   brick block to jump on top of
+#              optional: width (default 1.6), height (default 0.8),
+#                        coins (default true), count (coins on top)
+#   hole       pit to jump over (falling in costs a heart)
+#              optional: width (default 0.9), coins (default false),
+#                        count (bonus coins over the hole)
+#   enemy      a grumpy mushroom ("grump") that walks toward you.
+#              Jump over it, or land on its head to STOMP it (defeated:
+#              points + a small bounce). Touching it from the side costs
+#              a heart.
+#
+# Tips:
+#   - "at" is the distance from the level start where the feature appears.
+#   - A jump lasts 1.0 s and covers speed x 1.0 s of ground (2.0 m at
+#     speed 200, 3.1 m at speed 310), so holes up to ~1.2 m are comfortable.
+#   - Leave at least 3.5 m between hazards and a few meters of clear
+#     running at the end of each level.
+
+levels:
+  - name: Meadow
+    speed: 200
+    length: 50
+    features:
+      - at: 6
+        type: coins
+        count: 3
+      - at: 12
+        type: platform
+        width: 1.6
+        height: 0.7
+        coins: true
+        count: 2
+      - at: 20
+        type: coins-air
+        count: 3
+      - at: 27
+        type: hole
+        width: 0.8
+        coins: true
+        count: 3
+      - at: 34
+        type: coins
+        count: 2
+      - at: 40
+        type: platform
+        width: 1.8
+        height: 0.9
+        coins: true
+      - at: 46
+        type: coins-air
+        count: 2
+  - name: Farm
+    speed: 203
+    length: 51
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 13
+        type: coins-air
+        count: 3
+      - at: 21
+        type: hole
+        width: 0.9
+        coins: true
+        count: 3
+      - at: 28
+        type: platform
+        width: 1.6
+        height: 1.0
+        coins: true
+      - at: 36
+        type: coins
+        count: 2
+      - at: 44
+        type: platform
+        width: 1.5
+        height: 0.9
+        coins: true
+        count: 3
+  - name: Forest
+    speed: 205
+    length: 51
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 12
+        type: coins
+        count: 4
+      - at: 19
+        type: enemy
+      - at: 26
+        type: coins
+        count: 2
+      - at: 34
+        type: hole
+        width: 0.9
+      - at: 41
+        type: coins
+        count: 4
+  - name: Mountain
+    speed: 208
+    length: 52
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 13
+        type: platform
+        width: 1.5
+        height: 0.6
+        coins: true
+        count: 3
+      - at: 20
+        type: coins
+        count: 4
+      - at: 27
+        type: enemy
+      - at: 34
+        type: coins
+        count: 4
+      - at: 42
+        type: hole
+        width: 0.8
+  - name: Dehesa 1
+    speed: 211
+    length: 52
+    features:
+      - at: 5
+        type: coins
+        count: 2
+      - at: 13
+        type: coins-air
+        count: 2
+      - at: 21
+        type: platform
+        width: 1.8
+        height: 0.8
+        coins: true
+      - at: 28
+        type: coins
+        count: 2
+      - at: 35
+        type: hole
+        width: 0.9
+      - at: 42
+        type: platform
+        width: 1.6
+        height: 1.0
+        coins: true
+        count: 3
+  - name: Dehesa 2
+    speed: 213
+    length: 53
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 12
+        type: coins-air
+        count: 3
+      - at: 20
+        type: enemy
+      - at: 26
+        type: coins-air
+        count: 3
+      - at: 35
+        type: platform
+        width: 1.6
+        height: 0.7
+        coins: true
+        count: 2
+      - at: 43
+        type: enemy
+  - name: Dehesa 3
+    speed: 216
+    length: 54
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: hole
+        width: 1.0
+      - at: 20
+        type: coins
+        count: 4
+      - at: 27
+        type: platform
+        width: 1.8
+        height: 0.9
+        coins: true
+      - at: 34
+        type: enemy
+      - at: 41
+        type: coins
+        count: 2
+  - name: Dehesa 4
+    speed: 219
+    length: 54
+    features:
+      - at: 5
+        type: coins
+        count: 2
+      - at: 12
+        type: coins-air
+        count: 2
+      - at: 20
+        type: platform
+        width: 1.6
+        height: 0.7
+        coins: true
+        count: 2
+      - at: 27
+        type: coins
+        count: 2
+      - at: 34
+        type: coins
+        count: 3
+      - at: 42
+        type: coins-air
+        count: 2
+  - name: Dehesa 5
+    speed: 221
+    length: 55
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 12
+        type: coins-air
+        count: 3
+      - at: 21
+        type: coins
+        count: 4
+      - at: 28
+        type: platform
+        width: 1.7
+        height: 0.8
+        coins: true
+      - at: 36
+        type: coins-air
+        count: 3
+      - at: 44
+        type: hole
+        width: 0.9
+  - name: River 1
+    speed: 224
+    length: 55
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: hole
+        width: 0.9
+        coins: true
+        count: 3
+      - at: 20
+        type: coins
+        count: 2
+      - at: 27
+        type: hole
+        width: 0.9
+        coins: true
+        count: 3
+      - at: 34
+        type: coins-air
+        count: 3
+      - at: 41
+        type: hole
+        width: 0.9
+        coins: true
+        count: 3
+      - at: 48
+        type: platform
+        width: 1.5
+        height: 0.8
+        coins: true
+  - name: River 2
+    speed: 226
+    length: 56
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: coins
+        count: 3
+      - at: 20
+        type: coins-air
+        count: 3
+      - at: 28
+        type: coins
+        count: 2
+      - at: 35
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 42
+        type: coins
+        count: 3
+      - at: 49
+        type: coins-air
+        count: 3
+  - name: River 3
+    speed: 229
+    length: 57
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 12
+        type: coins
+        count: 3
+      - at: 19
+        type: hole
+        width: 0.9
+        coins: true
+        count: 3
+      - at: 26
+        type: platform
+        width: 1.6
+        height: 0.8
+        coins: true
+        count: 3
+      - at: 33
+        type: enemy
+      - at: 39
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 45
+        type: coins-air
+        count: 2
+  - name: River 4
+    speed: 232
+    length: 57
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 12
+        type: coins
+        count: 2
+      - at: 18
+        type: platform
+        width: 1.4
+        height: 1.0
+        coins: true
+      - at: 25
+        type: hole
+        width: 0.9
+      - at: 31
+        type: coins
+        count: 4
+      - at: 38
+        type: platform
+        width: 1.5
+        height: 0.7
+        coins: true
+        count: 2
+      - at: 46
+        type: coins
+        count: 2
+  - name: River 5
+    speed: 234
+    length: 58
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 12
+        type: coins-air
+        count: 2
+      - at: 20
+        type: platform
+        width: 1.5
+        height: 0.7
+        coins: true
+      - at: 27
+        type: hole
+        width: 1.0
+      - at: 33
+        type: platform
+        width: 1.6
+        height: 1.0
+        coins: true
+        count: 3
+      - at: 41
+        type: coins-air
+        count: 2
+      - at: 48
+        type: enemy
+  - name: Cave 1
+    speed: 237
+    length: 58
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: coins
+        count: 2
+      - at: 19
+        type: enemy
+      - at: 26
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 32
+        type: enemy
+      - at: 38
+        type: platform
+        width: 1.6
+        height: 0.7
+        coins: true
+      - at: 45
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+  - name: Cave 2
+    speed: 240
+    length: 59
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: coins-air
+        count: 2
+      - at: 21
+        type: coins
+        count: 3
+      - at: 27
+        type: platform
+        width: 1.7
+        height: 0.6
+        coins: true
+      - at: 33
+        type: hole
+        width: 0.9
+        coins: true
+        count: 3
+      - at: 39
+        type: enemy
+      - at: 45
+        type: platform
+        width: 1.6
+        height: 0.7
+        coins: true
+      - at: 52
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+  - name: Cave 3
+    speed: 242
+    length: 60
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 12
+        type: coins
+        count: 4
+      - at: 20
+        type: enemy
+      - at: 26
+        type: coins-air
+        count: 2
+      - at: 33
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 39
+        type: enemy
+      - at: 45
+        type: coins
+        count: 4
+      - at: 52
+        type: hole
+        width: 1.0
+  - name: Cave 4
+    speed: 245
+    length: 60
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 13
+        type: coins-air
+        count: 2
+      - at: 20
+        type: enemy
+      - at: 26
+        type: platform
+        width: 1.6
+        height: 0.9
+        coins: true
+        count: 3
+      - at: 33
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 40
+        type: platform
+        width: 1.8
+        height: 0.6
+        coins: true
+      - at: 47
+        type: coins
+        count: 4
+  - name: Cave 5
+    speed: 248
+    length: 61
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: coins-air
+        count: 3
+      - at: 20
+        type: platform
+        width: 1.8
+        height: 0.6
+        coins: true
+        count: 3
+      - at: 27
+        type: enemy
+      - at: 34
+        type: coins
+        count: 3
+      - at: 41
+        type: hole
+        width: 1.0
+      - at: 47
+        type: enemy
+      - at: 53
+        type: coins-air
+        count: 3
+  - name: Desert 1
+    speed: 250
+    length: 61
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 13
+        type: coins-air
+        count: 2
+      - at: 20
+        type: coins
+        count: 2
+      - at: 27
+        type: coins-air
+        count: 3
+      - at: 34
+        type: enemy
+      - at: 40
+        type: platform
+        width: 1.5
+        height: 0.7
+        coins: true
+      - at: 47
+        type: hole
+        width: 1.1
+      - at: 52
+        type: coins-air
+        count: 3
+  - name: Desert 2
+    speed: 253
+    length: 62
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 12
+        type: coins
+        count: 3
+      - at: 18
+        type: platform
+        width: 1.5
+        height: 1.0
+        coins: true
+        count: 2
+      - at: 25
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 31
+        type: platform
+        width: 1.6
+        height: 0.8
+        coins: true
+      - at: 38
+        type: enemy
+      - at: 44
+        type: coins-air
+        count: 2
+      - at: 51
+        type: coins
+        count: 2
+  - name: Desert 3
+    speed: 256
+    length: 63
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 13
+        type: coins
+        count: 4
+      - at: 19
+        type: enemy
+      - at: 26
+        type: coins-air
+        count: 2
+      - at: 33
+        type: enemy
+      - at: 39
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 46
+        type: coins-air
+        count: 3
+      - at: 54
+        type: coins
+        count: 3
+  - name: Desert 4
+    speed: 258
+    length: 63
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 12
+        type: coins-air
+        count: 2
+      - at: 20
+        type: platform
+        width: 1.7
+        height: 1.1
+        coins: true
+        count: 2
+      - at: 27
+        type: enemy
+      - at: 32
+        type: coins-air
+        count: 2
+      - at: 40
+        type: coins
+        count: 3
+      - at: 47
+        type: enemy
+      - at: 53
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+  - name: Desert 5
+    speed: 261
+    length: 64
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 11
+        type: coins-air
+        count: 3
+      - at: 19
+        type: enemy
+      - at: 25
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 31
+        type: enemy
+      - at: 36
+        type: hole
+        width: 1.1
+      - at: 43
+        type: enemy
+      - at: 49
+        type: platform
+        width: 1.4
+        height: 0.8
+        coins: true
+        count: 3
+      - at: 56
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+  - name: Volcano 1
+    speed: 264
+    length: 64
+    features:
+      - at: 5
+        type: coins
+        count: 2
+      - at: 11
+        type: coins-air
+        count: 2
+      - at: 18
+        type: platform
+        width: 1.6
+        height: 0.6
+        coins: true
+        count: 3
+      - at: 24
+        type: enemy
+      - at: 30
+        type: coins
+        count: 3
+      - at: 36
+        type: enemy
+      - at: 42
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 48
+        type: platform
+        width: 1.6
+        height: 1.0
+        coins: true
+        count: 2
+      - at: 54
+        type: enemy
+  - name: Volcano 2
+    speed: 266
+    length: 65
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 11
+        type: coins
+        count: 3
+      - at: 17
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 23
+        type: platform
+        width: 1.9
+        height: 1.0
+        coins: true
+      - at: 30
+        type: coins-air
+        count: 3
+      - at: 37
+        type: hole
+        width: 1.0
+        coins: true
+        count: 3
+      - at: 42
+        type: enemy
+      - at: 48
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 54
+        type: enemy
+  - name: Volcano 3
+    speed: 269
+    length: 66
+    features:
+      - at: 5
+        type: coins
+        count: 2
+      - at: 11
+        type: coins-air
+        count: 3
+      - at: 19
+        type: coins
+        count: 2
+      - at: 25
+        type: enemy
+      - at: 31
+        type: coins
+        count: 4
+      - at: 37
+        type: platform
+        width: 1.9
+        height: 0.7
+        coins: true
+      - at: 44
+        type: enemy
+      - at: 50
+        type: coins
+        count: 3
+      - at: 56
+        type: platform
+        width: 1.8
+        height: 0.7
+        coins: true
+        count: 2
+  - name: Volcano 4
+    speed: 272
+    length: 66
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 12
+        type: coins
+        count: 3
+      - at: 18
+        type: platform
+        width: 2.0
+        height: 1.1
+        coins: true
+        count: 2
+      - at: 25
+        type: enemy
+      - at: 31
+        type: coins
+        count: 2
+      - at: 38
+        type: coins-air
+        count: 3
+      - at: 45
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 51
+        type: coins
+        count: 4
+      - at: 58
+        type: enemy
+  - name: Volcano 5
+    speed: 274
+    length: 67
+    features:
+      - at: 5
+        type: coins
+        count: 2
+      - at: 11
+        type: coins-air
+        count: 3
+      - at: 19
+        type: platform
+        width: 1.4
+        height: 1.0
+        coins: true
+        count: 2
+      - at: 25
+        type: enemy
+      - at: 31
+        type: hole
+        width: 1.1
+      - at: 37
+        type: platform
+        width: 1.8
+        height: 1.0
+        coins: true
+      - at: 43
+        type: coins
+        count: 4
+      - at: 49
+        type: hole
+        width: 1.1
+      - at: 55
+        type: enemy
+  - name: Snow 1
+    speed: 277
+    length: 67
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 13
+        type: coins-air
+        count: 3
+      - at: 20
+        type: enemy
+      - at: 25
+        type: coins-air
+        count: 3
+      - at: 32
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 38
+        type: enemy
+      - at: 44
+        type: platform
+        width: 1.5
+        height: 0.6
+        coins: true
+      - at: 50
+        type: enemy
+      - at: 56
+        type: coins
+        count: 4
+  - name: Snow 2
+    speed: 280
+    length: 68
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 11
+        type: coins
+        count: 3
+      - at: 17
+        type: hole
+        width: 1.1
+      - at: 22
+        type: enemy
+      - at: 28
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 34
+        type: enemy
+      - at: 39
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 45
+        type: coins-air
+        count: 3
+      - at: 52
+        type: coins
+        count: 3
+      - at: 58
+        type: coins-air
+        count: 3
+  - name: Snow 3
+    speed: 282
+    length: 69
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 12
+        type: coins
+        count: 3
+      - at: 18
+        type: coins-air
+        count: 3
+      - at: 24
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 30
+        type: enemy
+      - at: 35
+        type: coins-air
+        count: 3
+      - at: 43
+        type: coins
+        count: 2
+      - at: 49
+        type: enemy
+      - at: 55
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 61
+        type: coins
+        count: 2
+  - name: Snow 4
+    speed: 285
+    length: 69
+    features:
+      - at: 5
+        type: coins
+        count: 4
+      - at: 11
+        type: coins
+        count: 2
+      - at: 17
+        type: enemy
+      - at: 23
+        type: coins-air
+        count: 2
+      - at: 29
+        type: enemy
+      - at: 34
+        type: platform
+        width: 1.7
+        height: 0.9
+        coins: true
+        count: 2
+      - at: 40
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 46
+        type: platform
+        width: 1.7
+        height: 0.9
+        coins: true
+        count: 2
+      - at: 53
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 59
+        type: enemy
+  - name: Snow 5
+    speed: 287
+    length: 70
+    features:
+      - at: 5
+        type: coins
+        count: 2
+      - at: 11
+        type: coins-air
+        count: 2
+      - at: 19
+        type: enemy
+      - at: 25
+        type: hole
+        width: 1.1
+      - at: 30
+        type: coins
+        count: 4
+      - at: 36
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 42
+        type: platform
+        width: 1.6
+        height: 0.6
+        coins: true
+        count: 2
+      - at: 48
+        type: enemy
+      - at: 54
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 59
+        type: platform
+        width: 1.6
+        height: 0.7
+        coins: true
+  - name: Castle 1
+    speed: 290
+    length: 70
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 12
+        type: coins
+        count: 2
+      - at: 18
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 24
+        type: platform
+        width: 1.5
+        height: 0.7
+        coins: true
+        count: 3
+      - at: 30
+        type: hole
+        width: 1.2
+      - at: 36
+        type: coins
+        count: 4
+      - at: 42
+        type: enemy
+      - at: 48
+        type: hole
+        width: 1.2
+      - at: 53
+        type: enemy
+      - at: 59
+        type: coins
+        count: 2
+  - name: Castle 2
+    speed: 293
+    length: 71
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 12
+        type: coins-air
+        count: 3
+      - at: 19
+        type: hole
+        width: 1.1
+        coins: true
+        count: 3
+      - at: 24
+        type: enemy
+      - at: 30
+        type: platform
+        width: 1.6
+        height: 0.8
+        coins: true
+        count: 3
+      - at: 36
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 41
+        type: enemy
+      - at: 47
+        type: platform
+        width: 1.6
+        height: 0.8
+        coins: true
+      - at: 53
+        type: enemy
+      - at: 58
+        type: hole
+        width: 1.2
+      - at: 63
+        type: coins
+        count: 2
+  - name: Castle 3
+    speed: 295
+    length: 72
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 12
+        type: coins-air
+        count: 3
+      - at: 19
+        type: enemy
+      - at: 25
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 30
+        type: enemy
+      - at: 36
+        type: coins
+        count: 3
+      - at: 43
+        type: enemy
+      - at: 48
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 54
+        type: enemy
+      - at: 59
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 65
+        type: enemy
+  - name: Castle 4
+    speed: 298
+    length: 72
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 12
+        type: coins
+        count: 3
+      - at: 18
+        type: hole
+        width: 1.2
+      - at: 24
+        type: platform
+        width: 1.5
+        height: 1.0
+        coins: true
+      - at: 30
+        type: enemy
+      - at: 35
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 41
+        type: platform
+        width: 1.7
+        height: 0.7
+        coins: true
+        count: 2
+      - at: 47
+        type: enemy
+      - at: 53
+        type: coins-air
+        count: 3
+      - at: 60
+        type: platform
+        width: 2.0
+        height: 1.1
+        coins: true
+        count: 3
+  - name: Castle 5
+    speed: 301
+    length: 73
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 12
+        type: coins-air
+        count: 3
+      - at: 19
+        type: hole
+        width: 1.2
+      - at: 24
+        type: coins
+        count: 4
+      - at: 30
+        type: enemy
+      - at: 36
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 41
+        type: coins-air
+        count: 2
+      - at: 48
+        type: coins
+        count: 3
+      - at: 54
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 60
+        type: platform
+        width: 1.8
+        height: 0.9
+        coins: true
+        count: 2
+  - name: Sky 1
+    speed: 303
+    length: 73
+    features:
+      - at: 5
+        type: coins
+        count: 3
+      - at: 11
+        type: coins-air
+        count: 2
+      - at: 17
+        type: enemy
+      - at: 22
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 28
+        type: platform
+        width: 1.8
+        height: 0.6
+        coins: true
+        count: 3
+      - at: 34
+        type: hole
+        width: 1.2
+      - at: 39
+        type: enemy
+      - at: 44
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 49
+        type: platform
+        width: 1.7
+        height: 0.7
+        coins: true
+      - at: 56
+        type: coins
+        count: 2
+      - at: 62
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+  - name: Sky 2
+    speed: 306
+    length: 74
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 11
+        type: coins-air
+        count: 2
+      - at: 18
+        type: platform
+        width: 2.0
+        height: 1.0
+        coins: true
+      - at: 24
+        type: coins
+        count: 2
+      - at: 30
+        type: platform
+        width: 1.5
+        height: 0.8
+        coins: true
+      - at: 35
+        type: hole
+        width: 1.2
+      - at: 41
+        type: platform
+        width: 1.9
+        height: 0.7
+        coins: true
+      - at: 47
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 53
+        type: platform
+        width: 1.6
+        height: 1.0
+        coins: true
+        count: 2
+      - at: 59
+        type: enemy
+      - at: 64
+        type: hole
+        width: 1.2
+  - name: Sky 3
+    speed: 309
+    length: 75
+    features:
+      - at: 5
+        type: coins-air
+        count: 2
+      - at: 12
+        type: coins
+        count: 4
+      - at: 18
+        type: enemy
+      - at: 23
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 28
+        type: enemy
+      - at: 33
+        type: coins-air
+        count: 3
+      - at: 40
+        type: enemy
+      - at: 45
+        type: platform
+        width: 1.9
+        height: 0.7
+        coins: true
+      - at: 51
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 56
+        type: coins
+        count: 2
+      - at: 62
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 67
+        type: coins-air
+        count: 3
+  - name: Sky 4
+    speed: 311
+    length: 75
+    features:
+      - at: 5
+        type: coins-air
+        count: 3
+      - at: 11
+        type: coins-air
+        count: 2
+      - at: 18
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 23
+        type: enemy
+      - at: 28
+        type: coins-air
+        count: 3
+      - at: 34
+        type: enemy
+      - at: 39
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 44
+        type: platform
+        width: 1.5
+        height: 1.0
+        coins: true
+      - at: 50
+        type: coins-air
+        count: 3
+      - at: 56
+        type: hole
+        width: 1.2
+        coins: true
+        count: 3
+      - at: 62
+        type: coins
+        count: 3
+      - at: 68
+        type: coins-air
+        count: 3

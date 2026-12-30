@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primos - Move your body to play!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23f15bb5'/><circle cx='35' cy='40' r='10' fill='white'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<video id="webcam" autoplay playsinline muted hidden></video>
+
+<div id="screen-menu" class="screen">
+  <h1>Primos</h1>
+  <p class="subtitle">Move your body to play!</p>
+  <div class="menu-buttons">
+    <button id="btn-clear" class="big-button bubble-bg">
+      <span class="btn-title">Bubble Pop</span>
+      <span class="btn-desc">Touch the bubbles with your hands!</span>
+    </button>
+    <button id="btn-jump" class="big-button jump-bg">
+      <span class="btn-title">Jump Jump</span>
+      <span class="btn-desc">Run, jump holes and pipes, hop on platforms, grab coins!</span>
+    </button>
+    <button id="btn-dodge" class="big-button dodge-bg">
+      <span class="btn-title">Dodge!</span>
+      <span class="btn-desc">Move side to side and jump to dodge the dangers!</span>
+    </button>
+    <button id="btn-numbers" class="big-button numbers-bg">
+      <span class="btn-title">Find 6 &amp; 7</span>
+      <span class="btn-desc">Point at the 6 and the 7 with both hands!</span>
+    </button>
+    <button id="btn-subitise" class="big-button subitise-bg">
+      <span class="btn-title">How Many?</span>
+      <span class="btn-desc">See the shapes flash, then point at the number!</span>
+    </button>
+  </div>
+  <p class="hint">The browser will ask to use the camera. Press "Allow".
+  The video is processed on this computer only and is never uploaded anywhere.</p>
+</div>
+
+<div id="screen-game" class="screen hidden">
+  <canvas id="game-canvas" width="960" height="720"></canvas>
+  <div class="game-buttons">
+    <button id="btn-fullscreen" class="menu-button">Fullscreen</button>
+    <button id="btn-menu" class="menu-button">Menu (Esc)</button>
+  </div>
+</div>
+
+<div id="screen-error" class="screen hidden">
+  <h2>Oh no!</h2>
+  <p id="error-text"></p>
+  <button id="btn-error-back" class="big-button bubble-bg">
+    <span class="btn-title">Back to menu</span>
+  </button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
